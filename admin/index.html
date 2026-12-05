@@ -205,7 +205,8 @@ function tela(token,res){
     if(r&&r.sha===res.sha&&r.json&&r.json!==S.orig&&confirm('Há alterações que você fez e não publicou. Deseja recuperá-las?')){S.D=JSON.parse(r.json)}else localStorage.removeItem(RASC)}catch(e){}
   history.replaceState(null,'',location.pathname);mostrar('painel');desenhar();atualizarBarra()}
 function tentar(token,form,erro){
-  return carregar().then(function(res){tela(token,res)}).catch(function(e){erroEm(erro,msgErro(e))})}
+  S.token=token;
+  return carregar().then(function(res){tela(token,res)}).catch(function(e){S.token=null;erroEm(erro,msgErro(e))})}
 
 $('f-entrar').addEventListener('submit',function(ev){ev.preventDefault();erroEm('e-entrar','');
   var o=JSON.parse(localStorage.getItem(LS)),btn=ev.target.querySelector('button');btn.disabled=true;

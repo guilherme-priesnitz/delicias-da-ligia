@@ -1,0 +1,426 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<title>Painel · Delícias da Lígia</title>
+<link rel="icon" type="image/png" href="../logo.png">
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;600&family=Jost:wght@300;400;500&display=swap" rel="stylesheet">
+<style>
+:root{--d:#A0364A;--a:#1A7B77;--suave:#FBF3F4;--linha:#E9D9DB;--t:#2E2A2B;--m:#6F6769;--ok:#1A7B77;--erro:#B3261E}
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:Jost,system-ui,sans-serif;font-size:16px;line-height:1.45;color:var(--t);background:#fff;padding-bottom:90px}
+h1,h2{font-family:"Cormorant Garamond",Georgia,serif;font-weight:600;color:var(--d)}
+.wrap{max-width:820px;margin:0 auto;padding:0 16px}
+button,input,select,textarea{font:inherit;color:inherit}
+button{cursor:pointer}
+.btn{border:0;border-radius:999px;padding:11px 20px;font-weight:500;background:var(--d);color:#fff}
+.btn.sec{background:#fff;color:var(--d);border:1px solid var(--d)}
+.btn.mini{padding:6px 12px;font-size:.85rem}
+.btn.perigo{background:#fff;color:var(--erro);border:1px solid var(--erro)}
+.btn:disabled{opacity:.45;cursor:default}
+.ico{border:1px solid var(--linha);background:#fff;border-radius:8px;width:36px;height:36px;font-size:1rem;line-height:1}
+.ico:disabled{opacity:.3}
+label{display:block;font-size:.85rem;font-weight:500;color:var(--m);margin:12px 0 4px}
+input[type=text],input[type=password],input[type=search],select,textarea{width:100%;border:1px solid var(--linha);border-radius:10px;padding:10px 12px;background:#fff}
+textarea{min-height:90px;resize:vertical}
+input:focus,select:focus,textarea:focus{outline:2px solid var(--a);outline-offset:0}
+.ck{display:flex;gap:10px;align-items:center;margin:12px 0 0;font-size:.95rem;font-weight:400;color:var(--t)}
+.ck input{width:20px;height:20px;accent-color:var(--d)}
+.dica{font-size:.82rem;color:var(--m);margin-top:4px}
+.erro{color:var(--erro);font-size:.9rem;margin-top:10px}
+/* login */
+.cartao{max-width:420px;margin:12vh auto 0;padding:28px 22px;border:1px solid var(--linha);border-radius:18px;background:var(--suave);text-align:center}
+.cartao img{width:96px;margin-bottom:6px}
+.cartao h1{font-size:2rem;margin-bottom:4px}
+.cartao form{text-align:left;margin-top:14px}
+.cartao .btn{width:100%;margin-top:16px}
+.cartao details{margin-top:18px;text-align:left;font-size:.9rem}
+.cartao summary{cursor:pointer;color:var(--m)}
+/* topo */
+header.top{position:sticky;top:0;z-index:10;background:rgba(255,255,255,.96);backdrop-filter:blur(8px);border-bottom:1px solid var(--linha)}
+header.top .wrap{display:flex;align-items:center;gap:10px;padding-top:10px;padding-bottom:10px}
+header.top h1{font-size:1.5rem;flex:1}
+nav.abas{display:flex;gap:6px;overflow-x:auto;padding:0 16px 10px;max-width:820px;margin:0 auto;scrollbar-width:none}
+nav.abas::-webkit-scrollbar{display:none}
+nav.abas button{flex:none;border:1px solid var(--linha);background:#fff;border-radius:999px;padding:7px 16px;font-size:.92rem}
+nav.abas button.on{background:var(--d);border-color:var(--d);color:#fff}
+/* conteúdo */
+main{padding-top:18px}
+.cat{border:1px solid var(--linha);border-radius:16px;margin-bottom:14px;background:#fff}
+.cat>.cab{display:flex;gap:8px;align-items:center;padding:12px 12px 12px 16px;cursor:pointer}
+.cat>.cab h2{flex:1;font-size:1.35rem;min-width:0;overflow-wrap:anywhere}
+.cat>.cab small{color:var(--m);font-weight:300;white-space:nowrap}
+.cat>.corpo{padding:0 12px 14px;border-top:1px solid var(--linha)}
+.cat .acoes-cat{display:flex;gap:8px;flex-wrap:wrap;padding:12px 4px}
+.item{border:1px solid var(--linha);border-radius:12px;margin-top:8px}
+.item.fora{opacity:.6}
+.item>.cab{display:flex;align-items:center;gap:10px;padding:9px 10px 9px 12px;cursor:pointer}
+.item>.cab .nm{flex:1;min-width:0}
+.item>.cab .nm b{font-weight:500;display:block;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.item>.cab .nm span{font-size:.82rem;color:var(--m)}
+.item>.cab .pr{font-weight:500;color:var(--d);white-space:nowrap}
+.item>.form{padding:2px 14px 14px;border-top:1px solid var(--linha);background:var(--suave);border-radius:0 0 12px 12px}
+.duas{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.linha-btn{display:flex;gap:8px;flex-wrap:wrap;margin-top:14px;align-items:center}
+.caixa{border:1px solid var(--linha);border-radius:14px;padding:4px 16px 16px;margin-bottom:14px;background:#fff}
+.caixa h2{font-size:1.3rem;margin-top:12px}
+.bloco{border:1px dashed var(--linha);border-radius:10px;padding:6px 12px 12px;margin-top:10px;background:#fff}
+.bloco .topo{display:flex;gap:6px;align-items:center;margin-top:8px}
+.bloco .topo span{flex:1;font-size:.8rem;font-weight:500;color:var(--a);text-transform:uppercase;letter-spacing:.05em}
+.hist{display:flex;gap:10px;align-items:center;padding:10px 0;border-bottom:1px solid var(--linha)}
+.hist div{flex:1;min-width:0;font-size:.92rem}.hist small{color:var(--m);display:block}
+/* barra de publicar */
+footer.pub{position:fixed;left:0;right:0;bottom:0;background:#fff;border-top:1px solid var(--linha);z-index:20;box-shadow:0 -4px 14px rgba(0,0,0,.06)}
+footer.pub .wrap{display:flex;align-items:center;gap:12px;padding-top:12px;padding-bottom:12px}
+footer.pub .msg{flex:1;font-size:.92rem;min-width:0}
+footer.pub .msg.ok{color:var(--ok)}footer.pub .msg.er{color:var(--erro)}
+.aviso{background:#FFF7E0;border:1px solid #F0DDA0;border-radius:12px;padding:10px 14px;font-size:.9rem;margin-bottom:14px}
+[hidden]{display:none!important}
+@media(max-width:520px){.duas{grid-template-columns:1fr}footer.pub .btn{padding:11px 16px}}
+</style>
+</head>
+<body>
+
+<!-- ============ ENTRAR / ATIVAR ============ -->
+<div id="tela-login" hidden>
+  <div class="cartao">
+    <img src="../logo.png" alt="">
+    <h1>Painel do cardápio</h1>
+    <p style="color:var(--m)">Delícias da Lígia</p>
+    <form id="f-entrar" hidden>
+      <label for="senha">Senha</label>
+      <input type="password" id="senha" autocomplete="current-password" required>
+      <p class="erro" id="e-entrar" hidden></p>
+      <button class="btn" type="submit">Entrar</button>
+    </form>
+    <form id="f-ativar" hidden>
+      <p style="font-size:.92rem;color:var(--m)">Este aparelho ainda não foi ativado. Cole o <b>link ou código de ativação</b> que você recebeu e digite a sua senha.</p>
+      <label for="codigo">Código de ativação</label>
+      <textarea id="codigo" style="min-height:70px" autocomplete="off"></textarea>
+      <label for="senha-a">Senha</label>
+      <input type="password" id="senha-a" autocomplete="current-password" required>
+      <p class="erro" id="e-ativar" hidden></p>
+      <button class="btn" type="submit">Ativar e entrar</button>
+    </form>
+    <details id="d-config">
+      <summary>Primeira configuração (quem cria o acesso)</summary>
+      <form id="f-config">
+        <p class="dica" style="margin-top:8px">Cole a chave de acesso do GitHub (somente este repositório, permissão “Contents: leitura e escrita”) e escolha a senha que será usada para entrar. A chave fica guardada <b>criptografada</b> neste aparelho; só abre com a senha.</p>
+        <label for="token">Chave do GitHub</label>
+        <input type="password" id="token" autocomplete="off" placeholder="github_pat_…">
+        <label for="senha-c">Senha (mín. 6 caracteres)</label>
+        <input type="password" id="senha-c" autocomplete="new-password">
+        <p class="erro" id="e-config" hidden></p>
+        <button class="btn" type="submit">Criar acesso e entrar</button>
+      </form>
+    </details>
+  </div>
+</div>
+
+<!-- ============ PAINEL ============ -->
+<div id="tela-painel" hidden>
+  <header class="top">
+    <div class="wrap">
+      <h1>Cardápio</h1>
+      <a class="btn sec mini" href="../" target="_blank" rel="noopener" style="text-decoration:none">Ver o site</a>
+      <button class="btn sec mini" id="b-sair" type="button">Sair</button>
+    </div>
+    <nav class="abas" id="abas"></nav>
+  </header>
+  <main class="wrap" id="conteudo"></main>
+  <footer class="pub">
+    <div class="wrap">
+      <div class="msg" id="status">Nenhuma alteração.</div>
+      <button class="btn sec" id="b-descartar" type="button" hidden>Descartar</button>
+      <button class="btn" id="b-publicar" type="button" disabled>Publicar</button>
+    </div>
+  </footer>
+</div>
+
+<script>
+(function(){
+'use strict';
+var REPO={dono:'guilherme-priesnitz',nome:'delicias-da-ligia',ramo:'main',arq:'cardapio.json'};
+var API='https://api.github.com/repos/'+REPO.dono+'/'+REPO.nome;
+var LS='ligia-admin-v1',RASC='ligia-admin-rascunho';
+var $=function(id){return document.getElementById(id)};
+var S={autoData:true,token:null,D:null,orig:null,sha:null,aba:'itens',abertos:{},itemAberto:null,filtro:'',hist:null};
+
+/* ---------- util ---------- */
+function h(tag,cls,txt,attrs){var e=document.createElement(tag);if(cls)e.className=cls;if(txt!=null&&txt!=='')e.textContent=txt;if(attrs)for(var k in attrs)e.setAttribute(k,attrs[k]);return e}
+var slug=function(s){return s.toLowerCase().normalize('NFD').replace(/[̀-ͯ]/g,'').replace(/[^a-z0-9]+/g,'-').replace(/^-|-$/g,'')};
+var clone=function(o){return JSON.parse(JSON.stringify(o))};
+var brl=function(v){return 'R$ '+(Math.round(v)===v?String(v):v.toFixed(2).replace('.',','))};
+var tipoDe=function(un){return /kg/.test(un)?'kg':/cento/.test(un)?'cento':'un'};
+var PADRAO={kg:{minimo:.5,passo:.5,inicio:1},cento:{minimo:25,passo:25,inicio:25},un:{minimo:1,passo:1,inicio:1}};
+var UNIDADES=['o kg','o cento','a unidade'];
+var num=function(s){var n=parseFloat(String(s).replace(/\./g,function(m,i,t){return /,/.test(t)?'':m}).replace(',','.'));return isNaN(n)?null:n};
+var fmtNum=function(n){return n==null?'':String(n).replace('.',',')};
+
+/* ---------- criptografia da chave (senha -> AES-GCM) ---------- */
+var enc=new TextEncoder(),dec=new TextDecoder();
+function b64u(buf){var s='',b=new Uint8Array(buf);for(var i=0;i<b.length;i++)s+=String.fromCharCode(b[i]);return btoa(s).replace(/\+/g,'-').replace(/\//g,'_').replace(/=+$/,'')}
+function unb64u(s){s=s.replace(/-/g,'+').replace(/_/g,'/');while(s.length%4)s+='=';var r=atob(s),b=new Uint8Array(r.length);for(var i=0;i<r.length;i++)b[i]=r.charCodeAt(i);return b}
+function derivar(senha,salt){return crypto.subtle.importKey('raw',enc.encode(senha),'PBKDF2',false,['deriveKey']).then(function(km){
+  return crypto.subtle.deriveKey({name:'PBKDF2',salt:salt,iterations:250000,hash:'SHA-256'},km,{name:'AES-GCM',length:256},false,['encrypt','decrypt'])})}
+function cifrar(token,senha){var salt=crypto.getRandomValues(new Uint8Array(16)),iv=crypto.getRandomValues(new Uint8Array(12));
+  return derivar(senha,salt).then(function(k){return crypto.subtle.encrypt({name:'AES-GCM',iv:iv},k,enc.encode(token))}).then(function(ct){return{s:b64u(salt),i:b64u(iv),c:b64u(ct)}})}
+function decifrar(o,senha){return derivar(senha,unb64u(o.s)).then(function(k){return crypto.subtle.decrypt({name:'AES-GCM',iv:unb64u(o.i)},k,unb64u(o.c))}).then(function(b){return dec.decode(b)})}
+var blobTexto=function(o){return b64u(enc.encode(JSON.stringify(o)))};
+function lerBlob(txt){txt=String(txt).trim();var m=txt.match(/#ativar=([A-Za-z0-9_-]+)/);if(m)txt=m[1];
+  try{var o=JSON.parse(dec.decode(unb64u(txt)));if(o&&o.s&&o.i&&o.c)return o}catch(e){}return null}
+
+/* ---------- GitHub ---------- */
+function gh(caminho,op){op=op||{};var hd={'Accept':'application/vnd.github+json','Authorization':'Bearer '+S.token,'X-GitHub-Api-Version':'2022-11-28'};
+  if(op.body)hd['Content-Type']='application/json';
+  return fetch(API+caminho,{method:op.method||'GET',headers:hd,body:op.body,cache:'no-store'}).then(function(r){
+    if(r.ok)return r.json();
+    return r.json().catch(function(){return{}}).then(function(j){var e=new Error(j.message||('HTTP '+r.status));e.status=r.status;throw e})})}
+function msgErro(e){
+  if(e.status===401)return 'A chave de acesso venceu ou foi desativada. Peça uma nova ao Guilherme.';
+  if(e.status===403||e.status===404)return 'Sem permissão para este repositório. Confira a chave de acesso.';
+  if(e.status===409||e.status===422)return 'O cardápio foi alterado em outro lugar. Recarregue antes de publicar.';
+  if(e instanceof TypeError)return 'Sem conexão com a internet.';
+  return 'Erro: '+e.message}
+var textoB64=function(t){var b=enc.encode(t),s='';for(var i=0;i<b.length;i++)s+=String.fromCharCode(b[i]);return btoa(s)};
+var b64Texto=function(b){var r=atob(b.replace(/\s/g,'')),a=new Uint8Array(r.length);for(var i=0;i<r.length;i++)a[i]=r.charCodeAt(i);return dec.decode(a)};
+function carregar(ref){return gh('/contents/'+REPO.arq+'?ref='+encodeURIComponent(ref||REPO.ramo)).then(function(r){return{sha:r.sha,D:JSON.parse(b64Texto(r.content))}})}
+
+/* ---------- telas ---------- */
+function mostrar(qual){$('tela-login').hidden=qual!=='login';$('tela-painel').hidden=qual!=='painel'}
+function erroEm(id,t){var e=$(id);e.textContent=t||'';e.hidden=!t}
+function iniciarLogin(){
+  mostrar('login');var guardado=localStorage.getItem(LS),link=lerBlob(location.hash);
+  $('f-entrar').hidden=!guardado||!!link;$('f-ativar').hidden=!!guardado&&!link;
+  $('d-config').hidden=!!guardado;
+  if(link){$('codigo').value=location.hash}
+  (guardado&&!link?$('senha'):$('codigo')).focus();
+}
+function tela(token,res){
+  S.token=token;S.D=res.D;S.sha=res.sha;S.orig=JSON.stringify(res.D);
+  // rascunho local (alterações não publicadas), só se for da mesma versão
+  try{var r=JSON.parse(localStorage.getItem(RASC)||'null');
+    if(r&&r.sha===res.sha&&r.json&&r.json!==S.orig&&confirm('Há alterações que você fez e não publicou. Deseja recuperá-las?')){S.D=JSON.parse(r.json)}else localStorage.removeItem(RASC)}catch(e){}
+  history.replaceState(null,'',location.pathname);mostrar('painel');desenhar();atualizarBarra()}
+function tentar(token,form,erro){
+  return carregar().then(function(res){tela(token,res)}).catch(function(e){erroEm(erro,msgErro(e))})}
+
+$('f-entrar').addEventListener('submit',function(ev){ev.preventDefault();erroEm('e-entrar','');
+  var o=JSON.parse(localStorage.getItem(LS)),btn=ev.target.querySelector('button');btn.disabled=true;
+  decifrar(o,$('senha').value).then(function(tk){return tentar(tk,'entrar','e-entrar')},function(){return new Promise(function(ok){setTimeout(function(){erroEm('e-entrar','Senha incorreta.');ok()},900)})}).then(function(){btn.disabled=false;$('senha').value=''})});
+$('f-ativar').addEventListener('submit',function(ev){ev.preventDefault();erroEm('e-ativar','');
+  var o=lerBlob($('codigo').value);if(!o)return erroEm('e-ativar','Código de ativação inválido.');
+  var btn=ev.target.querySelector('button');btn.disabled=true;
+  decifrar(o,$('senha-a').value).then(function(tk){localStorage.setItem(LS,JSON.stringify(o));return tentar(tk,'ativar','e-ativar')},function(){erroEm('e-ativar','Senha incorreta para este código.')}).then(function(){btn.disabled=false});});
+$('f-config').addEventListener('submit',function(ev){ev.preventDefault();erroEm('e-config','');
+  var tk=$('token').value.trim(),se=$('senha-c').value;
+  if(!/^(github_pat_|ghp_)/.test(tk))return erroEm('e-config','A chave deve começar com github_pat_.');
+  if(se.length<6)return erroEm('e-config','A senha precisa ter pelo menos 6 caracteres.');
+  var btn=ev.target.querySelector('button');btn.disabled=true;
+  S.token=tk;carregar().then(function(res){return cifrar(tk,se).then(function(o){localStorage.setItem(LS,JSON.stringify(o));$('token').value='';$('senha-c').value='';tela(tk,res)})}).catch(function(e){S.token=null;erroEm('e-config',msgErro(e))}).then(function(){btn.disabled=false})});
+$('b-sair').addEventListener('click',function(){if(sujo()&&!confirm('Há alterações não publicadas. Sair mesmo assim? (elas ficam guardadas como rascunho neste aparelho)'))return;
+  S.token=null;S.D=null;iniciarLogin()});
+
+/* ---------- estado / barra de publicar ---------- */
+var sujo=function(){return S.D&&JSON.stringify(S.D)!==S.orig};
+function mudou(){atualizarBarra();try{if(sujo())localStorage.setItem(RASC,JSON.stringify({sha:S.sha,json:JSON.stringify(S.D)}));else localStorage.removeItem(RASC)}catch(e){}}
+function atualizarBarra(msg,tipo){
+  var s=sujo(),st=$('status');$('b-publicar').disabled=!s;$('b-descartar').hidden=!s;
+  if(msg){st.textContent=msg;st.className='msg '+(tipo||'')}
+  else{st.textContent=s?'Há alterações ainda não publicadas.':'Nenhuma alteração.';st.className='msg'}}
+window.addEventListener('beforeunload',function(e){if(sujo()){e.preventDefault();e.returnValue=''}});
+$('b-descartar').addEventListener('click',function(){if(!confirm('Descartar todas as alterações não publicadas?'))return;S.D=JSON.parse(S.orig);localStorage.removeItem(RASC);desenhar();atualizarBarra()});
+
+function resumo(a,b){
+  var mapa=function(D){var m={};D.categorias.forEach(function(c){c.itens.forEach(function(i){m[i.nome]=i})});return m},A=mapa(a),B=mapa(b),L=[];
+  Object.keys(B).forEach(function(n){if(!A[n])L.push('novo: '+n);else if(A[n].preco!==B[n].preco)L.push(n+' '+brl(A[n].preco)+'→'+brl(B[n].preco))});
+  Object.keys(A).forEach(function(n){if(!B[n])L.push('removido: '+n)});
+  return L.length?L.slice(0,6).join('; ')+(L.length>6?'; +'+(L.length-6):''):'textos/estrutura'}
+function validar(D){
+  var nomes={};
+  for(var c=0;c<D.categorias.length;c++){var C=D.categorias[c];
+    if(!C.nome.trim())return 'Há uma categoria sem nome.';
+    if(nomes[C.nome.trim().toLowerCase()])return 'Há duas categorias com o nome “'+C.nome+'”.';nomes[C.nome.trim().toLowerCase()]=1;
+    for(var i=0;i<C.itens.length;i++){var I=C.itens[i];
+      if(!I.nome.trim())return 'Na categoria “'+C.nome+'” há um item sem nome.';
+      if(!(I.preco>0))return 'O item “'+I.nome+'” está sem preço válido.';
+      if(!(I.minimo>0&&I.passo>0&&I.inicio>0))return 'O item “'+I.nome+'” tem quantidade mínima/passo inválidos.'}}
+  var g=D.geral;if(!/^\d{12,13}$/.test(g.whatsapp))return 'O WhatsApp deve ter só números, com 55 + DDD + número (ex.: 5545999211146).';
+  if(!g.instagram.trim())return 'Informe o Instagram.';
+  return null}
+var hoje=function(){var d=new Date();return ('0'+d.getDate()).slice(-2)+'/'+('0'+(d.getMonth()+1)).slice(-2)+'/'+d.getFullYear()};
+
+$('b-publicar').addEventListener('click',function(){
+  var D=clone(S.D),er=validar(D);if(er)return atualizarBarra(er,'er');
+  var btn=$('b-publicar');btn.disabled=true;atualizarBarra('Publicando…');
+  D.categorias.forEach(function(c){if(!c.id)c.id=slug(c.nome);c.nome=c.nome.trim();c.itens.forEach(function(i){i.nome=i.nome.trim();i.descricao=(i.descricao||'').trim();i.tag=(i.tag||'').trim()})});
+  var ids={};D.categorias.forEach(function(c){var b=c.id,n=2;while(ids[c.id]){c.id=b+'-'+(n++)}ids[c.id]=1});
+  if(S.autoData)D.geral.atualizado=hoje();
+  D.revisao=(D.revisao||0)+1;
+  var texto=JSON.stringify(D,null,1)+'\n',orig=JSON.parse(S.orig);
+  gh('/contents/'+REPO.arq,{method:'PUT',body:JSON.stringify({message:'Cardápio (painel): '+resumo(orig,D),content:textoB64(texto),sha:S.sha,branch:REPO.ramo})}).then(function(r){
+    S.sha=r.content.sha;S.D=D;S.orig=JSON.stringify(D);localStorage.removeItem(RASC);S.hist=null;desenhar();
+    aguardarNoAr(D.revisao)}).catch(function(e){btn.disabled=false;atualizarBarra(msgErro(e),'er')})});
+function aguardarNoAr(rev){
+  var t0=Date.now();atualizarBarra('Publicado! Aguardando o site atualizar…','ok');$('b-publicar').disabled=true;
+  (function volta(){
+    fetch('../cardapio.json?x='+Date.now(),{cache:'no-store'}).then(function(r){return r.json()}).then(function(j){
+      if(j.revisao>=rev)return atualizarBarra('✓ No ar! As alterações já aparecem no site.','ok');
+      throw 0}).catch(function(){
+      if(Date.now()-t0>240000)return atualizarBarra('Publicado. O site deve atualizar em alguns minutos.','ok');
+      setTimeout(volta,6000)})})()}
+
+/* ---------- abas ---------- */
+var ABAS=[['itens','Itens e preços'],['textos','Textos e contatos'],['info','Como encomendar'],['natal','Natal'],['hist','Versões anteriores']];
+function desenharAbas(){var n=$('abas');n.textContent='';ABAS.forEach(function(a){var b=h('button',a[0]===S.aba?'on':'',a[1]);b.type='button';b.onclick=function(){S.aba=a[0];desenhar();window.scrollTo(0,0)};n.appendChild(b)})}
+function desenhar(){desenharAbas();var c=$('conteudo');c.textContent='';
+  ({itens:abaItens,textos:abaTextos,info:abaInfo,natal:abaNatal,hist:abaHist})[S.aba](c)}
+
+/* helpers de formulário */
+function campo(pai,rotulo,valor,aoMudar,opc){opc=opc||{};
+  var l=h('label',null,rotulo),el=opc.area?h('textarea'):h('input',null,null,{type:'text'});
+  if(opc.area&&opc.linhas)el.style.minHeight=opc.linhas+'px';
+  el.value=valor==null?'':valor;if(opc.inputmode)el.setAttribute('inputmode',opc.inputmode);
+  el.addEventListener('input',function(){aoMudar(el.value);mudou();if(opc.vivo)opc.vivo()});
+  pai.appendChild(l);pai.appendChild(el);if(opc.dica)pai.appendChild(h('p','dica',opc.dica));return el}
+function caixa(pai,titulo){var c=h('div','caixa');if(titulo)c.appendChild(h('h2',null,titulo));pai.appendChild(c);return c}
+function mover(arr,i,d){var j=i+d;if(j<0||j>=arr.length)return;var t=arr[i];arr[i]=arr[j];arr[j]=t;mudou();desenhar()}
+function bi(txt,titulo,fn,dis){var b=h('button','ico',txt,{type:'button','aria-label':titulo,title:titulo});b.disabled=!!dis;b.onclick=function(e){e.stopPropagation();fn()};return b}
+
+/* ---- Itens ---- */
+function novoItem(){return{nome:'',descricao:'',tag:'',preco:0,unidade:'o kg',minimo:.5,passo:.5,inicio:1,esgotado:false,natal:true}}
+function abaItens(c){
+  var busca=h('input',null,null,{type:'search',placeholder:'Buscar item pelo nome…','aria-label':'Buscar item'});busca.value=S.filtro;busca.style.marginBottom='14px';
+  busca.addEventListener('input',function(){S.filtro=busca.value;var p=busca.selectionStart;desenhar();var n=document.querySelector('#conteudo input[type=search]');n.focus();n.setSelectionRange(p,p)});
+  c.appendChild(busca);
+  var q=slug(S.filtro);
+  S.D.categorias.forEach(function(cat,ci){
+    var aberta=S.abertos[ci]||!!q,card=h('div','cat'),cab=h('div','cab');
+    cab.appendChild(h('h2',null,cat.nome||'(sem nome)'));cab.appendChild(h('small',null,cat.itens.length+(cat.itens.length===1?' item':' itens')));
+    cab.appendChild(bi('▲','Subir categoria',function(){mover(S.D.categorias,ci,-1)},ci===0));
+    cab.appendChild(bi('▼','Descer categoria',function(){mover(S.D.categorias,ci,1)},ci===S.D.categorias.length-1));
+    cab.onclick=function(){S.abertos[ci]=!S.abertos[ci];desenhar()};card.appendChild(cab);
+    if(aberta){
+      var corpo=h('div','corpo'),ac=h('div','acoes-cat');
+      var nm=campo(corpo,'Nome da categoria',cat.nome,function(v){cat.nome=v});
+      var b1=h('button','btn sec mini','+ Novo item',{type:'button'});b1.onclick=function(){cat.itens.push(novoItem());S.itemAberto=ci+':'+(cat.itens.length-1);mudou();desenhar()};
+      var b2=h('button','btn perigo mini','Excluir categoria',{type:'button'});
+      b2.onclick=function(){if(!confirm('Excluir a categoria “'+cat.nome+'” e os seus '+cat.itens.length+' itens?'))return;S.D.categorias.splice(ci,1);S.abertos={};mudou();desenhar()};
+      ac.appendChild(b1);ac.appendChild(b2);corpo.appendChild(ac);
+      cat.itens.forEach(function(it,ii){
+        if(q&&slug(it.nome+' '+(it.descricao||'')).indexOf(q)<0)return;
+        corpo.appendChild(itemUI(cat,ci,it,ii))});
+      card.appendChild(corpo)}
+    c.appendChild(card)});
+  var nova=h('button','btn',"+ Nova categoria",{type:'button'});nova.onclick=function(){S.D.categorias.push({id:'',nome:'Nova categoria',itens:[]});S.abertos[S.D.categorias.length-1]=true;mudou();desenhar();window.scrollTo(0,document.body.scrollHeight)};
+  c.appendChild(nova)}
+function itemUI(cat,ci,it,ii){
+  var chave=ci+':'+ii,aberto=S.itemAberto===chave,card=h('div','item'+(it.esgotado?' fora':'')),cab=h('div','cab'),nm=h('div','nm');
+  nm.appendChild(h('b',null,it.nome||'(novo item)'));nm.appendChild(h('span',null,(it.unidade||'')+(it.esgotado?' · esgotado':'')+(it.natal===false?' · fora do Natal':'')));
+  cab.appendChild(nm);cab.appendChild(h('div','pr',it.preco>0?brl(it.preco):'sem preço'));
+  cab.onclick=function(){S.itemAberto=aberto?null:chave;desenhar()};card.appendChild(cab);
+  if(!aberto)return card;
+  var f=h('div','form');
+  var cabEl=cab.querySelector('.nm b'),prEl=cab.querySelector('.pr');
+  campo(f,'Nome do item',it.nome,function(v){it.nome=v;cabEl.textContent=v||'(novo item)'});
+  campo(f,'Descrição',it.descricao,function(v){it.descricao=v},{area:true,linhas:90});
+  var d=h('div','duas'),e1=h('div'),e2=h('div');
+  campo(e1,'Preço (R$)',fmtNum(it.preco||''),function(v){var n=num(v);it.preco=n==null?0:n;prEl.textContent=it.preco>0?brl(it.preco):'sem preço'},{inputmode:'decimal',dica:'Ex.: 110 ou 12,50'});
+  var lu=h('label',null,'Vendido por'),su=h('select');UNIDADES.forEach(function(u){var o=h('option',null,u);o.value=u;if(u===it.unidade)o.selected=true;su.appendChild(o)});
+  su.onchange=function(){var antigo=PADRAO[tipoDe(it.unidade)],igual=it.minimo===antigo.minimo&&it.passo===antigo.passo&&it.inicio===antigo.inicio;
+    it.unidade=su.value;if(igual||!it.minimo){var p=PADRAO[tipoDe(it.unidade)];it.minimo=p.minimo;it.passo=p.passo;it.inicio=p.inicio}mudou();desenhar()};
+  e2.appendChild(lu);e2.appendChild(su);d.appendChild(e1);d.appendChild(e2);f.appendChild(d);
+  campo(f,'Etiqueta (opcional)',it.tag,function(v){it.tag=v},{dica:'Ex.: Sem glúten e sem lactose'});
+  var ck1=h('label','ck'),i1=h('input',null,null,{type:'checkbox'});i1.checked=!!it.esgotado;i1.onchange=function(){it.esgotado=i1.checked;mudou();desenhar()};ck1.appendChild(i1);ck1.appendChild(document.createTextNode('Esgotado (aparece no cardápio, mas não dá para pedir)'));f.appendChild(ck1);
+  var ck2=h('label','ck'),i2=h('input',null,null,{type:'checkbox'});i2.checked=it.natal!==false;i2.onchange=function(){it.natal=i2.checked;mudou()};ck2.appendChild(i2);ck2.appendChild(document.createTextNode('Aparece também no cardápio de Natal'));f.appendChild(ck2);
+  var av=h('details'),sm=h('summary',null,'Quantidade mínima e passo (avançado)');sm.style.cssText='margin-top:14px;cursor:pointer;color:var(--m);font-size:.9rem';av.appendChild(sm);
+  var un=tipoDe(it.unidade)==='kg'?'kg':'unidades',g=h('div','duas');
+  [['Mínimo ('+un+')','minimo'],['Aumenta de quanto em quanto','passo'],['Começa em','inicio']].forEach(function(x){var w=h('div');campo(w,x[0],fmtNum(it[x[1]]),function(v){var n=num(v);it[x[1]]=n==null?0:n},{inputmode:'decimal'});g.appendChild(w)});
+  av.appendChild(g);av.appendChild(h('p','dica','Quando o cliente toca em “Adicionar”, o pedido começa em “Começa em” e sobe de “passo” em “passo”; abaixo do mínimo o item sai do pedido.'));f.appendChild(av);
+  var b=h('div','linha-btn');
+  b.appendChild(bi('▲','Subir item',function(){S.itemAberto=ci+':'+(ii-1);mover(cat.itens,ii,-1)},ii===0));
+  b.appendChild(bi('▼','Descer item',function(){S.itemAberto=ci+':'+(ii+1);mover(cat.itens,ii,1)},ii===cat.itens.length-1));
+  var sc=h('select');sc.style.cssText='width:auto;max-width:200px';var o0=h('option',null,'Mover para…');o0.value='';sc.appendChild(o0);
+  S.D.categorias.forEach(function(k,ki){if(ki!==ci){var o=h('option',null,k.nome);o.value=ki;sc.appendChild(o)}});
+  sc.onchange=function(){if(sc.value==='')return;var k=S.D.categorias[+sc.value];cat.itens.splice(ii,1);k.itens.push(it);S.itemAberto=sc.value+':'+(k.itens.length-1);S.abertos[+sc.value]=true;mudou();desenhar()};
+  b.appendChild(sc);
+  var du=h('button','btn sec mini','Duplicar',{type:'button'});du.onclick=function(){var cp=clone(it);cp.nome=cp.nome+' (cópia)';cat.itens.splice(ii+1,0,cp);S.itemAberto=ci+':'+(ii+1);mudou();desenhar()};b.appendChild(du);
+  var ex=h('button','btn perigo mini','Excluir',{type:'button'});ex.onclick=function(){if(!confirm('Excluir “'+(it.nome||'este item')+'”?'))return;cat.itens.splice(ii,1);S.itemAberto=null;mudou();desenhar()};b.appendChild(ex);
+  f.appendChild(b);card.appendChild(f);return card}
+
+/* ---- Textos ---- */
+function abaTextos(c){
+  var G=S.D.geral,a=caixa(c,'Topo do site');
+  campo(a,'Título',G.titulo,function(v){G.titulo=v});
+  campo(a,'Frase de apresentação',G.slogan,function(v){G.slogan=v},{area:true});
+  var b=caixa(c,'Contatos');
+  campo(b,'WhatsApp que recebe os pedidos',G.whatsapp,function(v){G.whatsapp=v.replace(/\D/g,'')},{inputmode:'numeric',dica:'Só números: 55 + DDD + número. Ex.: 5545999211146'});
+  campo(b,'Instagram (sem @)',G.instagram,function(v){G.instagram=v.replace(/^@/,'').trim()});
+  campo(b,'Frase que abre a mensagem do pedido',G.saudacao,function(v){G.saudacao=v},{dica:'É o começo da mensagem que chega no seu WhatsApp. Ex.: Olá, Lígia! Vi o cardápio e gostaria de fazer uma encomenda'});
+  var r=caixa(c,'Rodapé');
+  campo(r,'Título',G.rodape_titulo,function(v){G.rodape_titulo=v});
+  campo(r,'Texto',G.rodape_texto,function(v){G.rodape_texto=v},{area:true});
+  campo(r,'Aviso pequeno',G.rodape_aviso,function(v){G.rodape_aviso=v},{area:true});
+  var ck=h('label','ck'),i=h('input',null,null,{type:'checkbox',id:'auto-data'});i.checked=S.autoData;i.onchange=function(){S.autoData=i.checked};ck.appendChild(i);ck.appendChild(document.createTextNode('Atualizar “Atualizado em” para a data de hoje ao publicar (hoje: '+hoje()+')'));r.appendChild(ck);
+  r.appendChild(h('p','dica','Data atual no site: '+G.atualizado))}
+
+/* ---- Como encomendar ---- */
+function abaInfo(c){
+  var I=S.D.informacoes;
+  var t=caixa(c,'Seção “Como encomendar”');campo(t,'Título da seção',I.titulo,function(v){I.titulo=v});
+  I.blocos.forEach(function(bl,bi_){
+    var cx=caixa(c,null),top=h('div');top.style.cssText='display:flex;gap:6px;align-items:center;margin-top:12px';
+    top.appendChild(h('b',null,'Caixa '+(bi_+1)));top.lastChild.style.flex='1';
+    top.appendChild(bi('▲','Subir',function(){mover(I.blocos,bi_,-1)},bi_===0));top.appendChild(bi('▼','Descer',function(){mover(I.blocos,bi_,1)},bi_===I.blocos.length-1));
+    var ex=h('button','btn perigo mini','Excluir',{type:'button'});ex.onclick=function(){if(!confirm('Excluir a caixa “'+bl.titulo+'”?'))return;I.blocos.splice(bi_,1);mudou();desenhar()};top.appendChild(ex);cx.appendChild(top);
+    campo(cx,'Título da caixa (o que aparece fechado)',bl.titulo,function(v){bl.titulo=v});
+    bl.blocos.forEach(function(k,ki){
+      var bk=h('div','bloco'),tp=h('div','topo');tp.appendChild(h('span',null,k.tipo==='subtitulo'?'Subtítulo':k.tipo==='lista'?'Lista (um item por linha)':'Parágrafo'));
+      tp.appendChild(bi('▲','Subir',function(){mover(bl.blocos,ki,-1)},ki===0));tp.appendChild(bi('▼','Descer',function(){mover(bl.blocos,ki,1)},ki===bl.blocos.length-1));
+      tp.appendChild(bi('✕','Remover',function(){bl.blocos.splice(ki,1);mudou();desenhar()}));bk.appendChild(tp);
+      if(k.tipo==='lista')campo(bk,'',k.itens.join('\n'),function(v){k.itens=v.split('\n').map(function(s){return s.trim()}).filter(Boolean)},{area:true,linhas:110});
+      else campo(bk,'',k.texto,function(v){k.texto=v},{area:k.tipo!=='subtitulo'});
+      cx.appendChild(bk)});
+    var lb=h('div','linha-btn');
+    [['+ Subtítulo','subtitulo'],['+ Parágrafo','texto'],['+ Lista','lista']].forEach(function(x){var b=h('button','btn sec mini',x[0],{type:'button'});
+      b.onclick=function(){bl.blocos.push(x[1]==='lista'?{tipo:'lista',itens:['']}:{tipo:x[1],texto:''});mudou();desenhar()};lb.appendChild(b)});cx.appendChild(lb)});
+  var nb=h('button','btn',"+ Nova caixa",{type:'button'});nb.onclick=function(){I.blocos.push({titulo:'Nova caixa',blocos:[{tipo:'texto',texto:''}]});mudou();desenhar();window.scrollTo(0,document.body.scrollHeight)};c.appendChild(nb)}
+
+/* ---- Natal ---- */
+function abaNatal(c){
+  var N=S.D.natal,x=caixa(c,'Cardápio de Natal');
+  var ck=h('label','ck'),i=h('input',null,null,{type:'checkbox'});i.checked=N.ativo!==false;i.onchange=function(){N.ativo=i.checked;mudou()};ck.appendChild(i);ck.appendChild(document.createTextNode('Página de Natal ligada'));x.appendChild(ck);
+  x.appendChild(h('p','dica','Desligada, o link “Cardápio de Natal” some do site e quem abrir a página de Natal vai para o cardápio comum.'));
+  campo(x,'Título do destaque',N.titulo,function(v){N.titulo=v});
+  campo(x,'Texto do destaque',N.texto,function(v){N.texto=v},{area:true});
+  x.appendChild(h('p','dica','Para tirar um item do Natal, abra o item na aba “Itens e preços” e desmarque “Aparece também no cardápio de Natal”.'))}
+
+/* ---- Histórico ---- */
+function abaHist(c){
+  c.appendChild(h('div','aviso','Cada publicação fica guardada. Se algo der errado, escolha uma versão anterior: ela é carregada aqui para você conferir e só vai ao ar quando clicar em “Publicar”.'));
+  var cx=caixa(c,'Publicações recentes');
+  if(!S.hist){cx.appendChild(h('p','dica','Carregando…'));
+    gh('/commits?path='+REPO.arq+'&sha='+REPO.ramo+'&per_page=20').then(function(l){S.hist=l;if(S.aba==='hist')desenhar()}).catch(function(e){cx.appendChild(h('p','erro',msgErro(e)))});return}
+  S.hist.forEach(function(k,n){
+    var l=h('div','hist'),d=h('div'),dt=new Date(k.commit.author.date);
+    d.appendChild(h('span',null,k.commit.message.split('\n')[0]));d.appendChild(h('small',null,dt.toLocaleString('pt-BR',{dateStyle:'short',timeStyle:'short'})+(n===0?' · versão atual':'')));
+    l.appendChild(d);
+    if(n>0){var b=h('button','btn sec mini','Restaurar',{type:'button'});b.onclick=function(){
+      if(sujo()&&!confirm('Isso substitui as alterações não publicadas. Continuar?'))return;
+      b.disabled=true;carregar(k.sha).then(function(r){var D=r.D;D.revisao=S.D.revisao;S.D=D;S.aba='itens';desenhar();mudou();atualizarBarra('Versão de '+dt.toLocaleDateString('pt-BR')+' carregada. Confira e clique em Publicar.')}).catch(function(e){b.disabled=false;atualizarBarra(msgErro(e),'er')})};l.appendChild(b)}
+    cx.appendChild(l)});
+  var ativ=caixa(c,'Acesso em outro aparelho');
+  ativ.appendChild(h('p','dica','Para usar o painel em outro celular ou computador, abra este link nele e digite a mesma senha. Não envie o link a ninguém: quem tiver o link e a senha publica no site.'));
+  var inp=h('textarea');inp.readOnly=true;inp.style.minHeight='64px';inp.value=location.origin+location.pathname+'#ativar='+blobTexto(JSON.parse(localStorage.getItem(LS)));ativ.appendChild(inp);
+  var cp=h('button','btn sec mini','Copiar link',{type:'button'});cp.style.marginTop='10px';cp.onclick=function(){inp.select();try{navigator.clipboard.writeText(inp.value)}catch(e){document.execCommand('copy')}cp.textContent='Copiado ✓'};ativ.appendChild(cp);
+  var tr=h('button','btn perigo mini','Remover acesso deste aparelho',{type:'button'});tr.style.cssText='margin:10px 0 0 8px';tr.onclick=function(){if(!confirm('Remover o acesso guardado neste aparelho? Será preciso ativar de novo.'))return;localStorage.removeItem(LS);localStorage.removeItem(RASC);S.token=null;S.D=null;iniciarLogin()};ativ.appendChild(tr)}
+
+/* ---------- início ---------- */
+if(!window.crypto||!crypto.subtle){document.body.textContent='Este navegador não suporta o painel com segurança. Use um navegador atualizado, em https.'}
+else iniciarLogin();
+})();
+</script>
+</body>
+</html>

@@ -25,7 +25,7 @@
      "nome": "Naked cake de morango (ou semi naked)",
      "descricao": "Massa amanteigada de baunilha, brigadeiro branco gourmet e chantilly de nata com morangos frescos. Cobertura de chantilly de nata e morangos. Pode ser naked (só o topo coberto) ou semi naked (espatulado).",
      "tag": "",
-     "preco": 111,
+     "preco": 110,
      "unidade": "o kg",
      "minimo": 0.5,
      "passo": 0.5,
@@ -1011,5 +1011,5 @@
    }
   ]
  },
- "revisao": 2
+ "revisao": 3
 }
